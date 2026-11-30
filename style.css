@@ -37,6 +37,8 @@
 #app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .debug-visibility{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;width:38px;height:38px;border:1px solid #ffffff80;border-radius:50%;background:#17201e88;color:#fff;font-size:18px}
 .menu-icon{display:block;margin:auto}
+.top-actions .controls-toggle{width:92px}
+.feedback-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none}
 #app.ui-hidden>:not(#scene):not(#debug-visibility){visibility:hidden}
 button{touch-action:manipulation}
 .mission-hud{display:contents}

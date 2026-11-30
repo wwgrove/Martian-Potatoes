@@ -23,13 +23,12 @@
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDZCXTW7"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KNC5DGT2"></script>
   <title>Martian Potatoes</title>
   <link rel="stylesheet" href="./style.css">
   <style>
@@ -51,7 +50,7 @@
     <button id="debug-visibility" class="debug-visibility" type="button" aria-label="Hide interface" aria-pressed="false" title="Hide interface">◉</button>
     <div class="topbar">
       <div class="top-center"><span class="status-dot"></span> MARS SURFACE <span class="slash">/</span> AGRICULTURAL HABITAT</div>
-      <div class="top-actions"><button id="controls-button" class="controls-toggle" aria-expanded="false" aria-controls="screen-controls">CONTROLS</button><button type="button" class="icon-button music-icon" data-music-toggle="icon" aria-label="Mute music" aria-pressed="true" title="Mute music">♫</button><button id="info-button" class="icon-button" aria-label="Open menu and field notes" title="Menu · Esc"><svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+      <div class="top-actions"><a class="controls-toggle feedback-link" href="https://docs.google.com/forms/d/1t72jLz7MEGAjAJV2G_9SjJ_4VtwZRi_UiCbpi_Y5frM/viewform" target="_blank" rel="noopener noreferrer" aria-label="Open feedback form in a new tab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8h8M8 12h5"/></svg>FEEDBACK</a><button id="controls-button" class="controls-toggle" aria-expanded="false" aria-controls="screen-controls">CONTROLS</button><button type="button" class="icon-button music-icon" data-music-toggle="icon" aria-label="Mute music" aria-pressed="true" title="Mute music">♫</button><button id="info-button" class="icon-button" aria-label="Open menu and field notes" title="Menu · Esc"><svg class="menu-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
     </div>
 
     <div id="mission-hud" class="mission-hud">
