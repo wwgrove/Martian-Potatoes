@@ -11,14 +11,14 @@ export const WATER_SWITCH = { x: -8.15, z: -2, reach: 1.65 };
 export const IRRIGATION_SECONDS = 5;
 export const TOOL_TYPES = ['tiller', 'plow', 'auger', 'sifter'];
 export const PHASES = [
-  { title: 'Loosen and mix the soil', name: 'SOIL PREPARATION', action: 'till', tool: 'tiller', duration: 1.2 },
-  { title: 'Open the planting furrows', name: 'FURROWING', action: 'furrow', tool: 'plow', duration: 1 },
-  { title: 'Bore the planting holes', name: 'DRILLING', action: 'drill', tool: 'auger', duration: 1 },
-  { title: 'Plant the seed potatoes', name: 'PLANTING', action: 'plant', tool: null, duration: 3 },
+  { title: 'Till the plots', name: 'SOIL PREPARATION', action: 'till', tool: 'tiller', duration: 1.2 },
+  { title: 'Open the furrows', name: 'FURROWING', action: 'furrow', tool: 'plow', duration: 1 },
+  { title: 'Make planting holes', name: 'DRILLING', action: 'drill', tool: 'auger', duration: 1 },
+  { title: 'Plant by hand', name: 'PLANTING', action: 'plant', tool: null, duration: 3 },
   { title: 'Start the sprinklers', name: 'IRRIGATION SETUP', action: 'water', tool: null, duration: IRRIGATION_SECONDS },
-  { title: 'Hill the growing rows', name: 'HILLING', action: 'hill', tool: 'plow', duration: 0.8 },
-  { title: 'Water the growing tubers', name: 'IRRIGATION CHECK', action: 'water', tool: null, duration: IRRIGATION_SECONDS },
-  { title: 'Lift the potato harvest', name: 'HARVEST', action: 'harvest', tool: 'sifter', duration: 1 }
+  { title: 'Hill the rows', name: 'HILLING', action: 'hill', tool: 'plow', duration: 0.8 },
+  { title: 'Water the crop', name: 'IRRIGATION CHECK', action: 'water', tool: null, duration: IRRIGATION_SECONDS },
+  { title: 'Harvest the potatoes', name: 'HARVEST', action: 'harvest', tool: 'sifter', duration: 1 }
 ];
 
 export function requiredToolForPhase(phase) {

@@ -1,7 +1,7 @@
 {
   "name": "Martian Potatoes",
   "short_name": "Martian Potatoes",
-  "description": "An interactive Martian agriculture concept.",
+  "description": "A Mars farming simulation with Tuub.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#111b1b",

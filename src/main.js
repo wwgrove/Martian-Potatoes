@@ -79,7 +79,7 @@ function stopPreview() {
   }
 }
 const soundLabels = {
-  tiller: 'Rotary tiller', drill: 'Auger', attach: 'Tool attachment',
+  tiller: 'Tiller', drill: 'Auger', attach: 'Tool attachment',
   pickup: 'Potato pickup', plow: 'Plow', harvest: 'Lifter', water: 'Irrigation'
 };
 for (const [name, volume] of Object.entries(sounds.getVolumes())) {
@@ -1145,11 +1145,11 @@ function selectTool(type) {
   if (!started || restCutscene) return;
   if (switching) {
     queuedTool = type === switching.to ? null : type;
-    message(queuedTool ? `Next attachment: ${toolLabels[queuedTool]}.` : `Changing attachment: ${toolLabels[switching.to]}.`);
+    message(queuedTool ? `Next head: ${toolLabels[queuedTool]}.` : `Changing head: ${toolLabels[switching.to]}.`);
     return;
   }
-  if (parked) { message('Pick up the machine before changing attachments.'); return; }
-  if (plantingActive || plantReturn) { message('Finish planting or release Work before changing attachments.'); return; }
+  if (parked) { message('Pick up Tuub before changing heads.'); return; }
+  if (plantingActive || plantReturn) { message('Finish planting or release Work before changing heads.'); return; }
   const nextCycle = state.phase === PHASES.length && type === 'tiller';
   if (activeTool === type && !nextCycle) return;
   setScreenMove(null); setScreenWork(false);
@@ -1162,7 +1162,7 @@ function selectTool(type) {
   if (activeTool === type) { message('The next growing cycle begins.'); return; }
   switching = { from: activeTool, to: type, time: 0 };
   work = 0; workTarget = null; workPhase = null; workRoute = null; snap = null;
-  message(`Changing attachment: ${activeTool} → ${type}`);
+  message(`Changing head: ${toolLabels[activeTool]} → ${toolLabels[type]}`);
 }
 function moveCarriedTool(type, progress) {
   const tool = carried[type];
@@ -1217,7 +1217,7 @@ function updateSwitch(dt) {
     if (nextTool) selectTool(nextTool);
   }
 }
-const toolLabels = { tiller: '01 · Rotary tiller', plow: '02 · Hilling plow', auger: '03 · Mixing auger', sifter: '04 · Vibratory lifter' };
+const toolLabels = { tiller: '01 · Tiller', plow: '02 · Plow', auger: '03 · Auger', sifter: '04 · Lifter' };
 let lastToolHintPhase = -1;
 function updateToolUI() {
   wii.setTool(activeTool);
@@ -1266,14 +1266,14 @@ function updatePlots() {
   }
 }
 const operationInsights = [
-  { title: 'Rotary tiller · loosen', text: 'Curved tines break up compacted soil so roots and tubers have room to grow.' },
-  { title: 'Hilling plow · furrow', text: 'The plow opens a trench, giving seed potatoes a consistent planting row.' },
-  { title: 'Mixing auger · bore', text: 'The spiral drills planting holes with little downward force in low gravity.' },
-  { title: 'Planting by hand', text: 'Placing each seed potato gently in a prepared hole helps protect it from damage.' },
-  { title: 'Sprinklers · establish', text: 'Water moistens the planted soil, helping the seed potatoes begin growing.' },
-  { title: 'Hilling plow · mound', text: 'Soil mounded over growing tubers protects them from light and greening.' },
-  { title: 'Sprinklers · tuber growth', text: 'Consistent moisture during tuber development helps the crop grow evenly.' },
-  { title: 'Vibratory lifter · harvest', text: 'The blade lifts from beneath while soil sifts away, reducing damage to potatoes.' }
+  { title: 'Tiller · loosen', text: 'Loosen soil so roots and potatoes have room to grow.' },
+  { title: 'Plow · furrow', text: 'Open rows for seed potatoes.' },
+  { title: 'Auger · bore', text: 'Make planting holes with little downward force in low gravity.' },
+  { title: 'Plant by hand', text: 'Place each seed potato gently in a hole.' },
+  { title: 'Sprinklers · establish', text: 'Water the soil to help seed potatoes grow.' },
+  { title: 'Plow · hill', text: 'Mound soil over potatoes to protect them from light.' },
+  { title: 'Sprinklers · growth', text: 'Keep growing potatoes moist.' },
+  { title: 'Lifter · harvest', text: 'Lift potatoes while soil sifts away.' }
 ];
 let displayedInsight = -1;
 function updateUI() {
@@ -1290,23 +1290,23 @@ function updateUI() {
   $('harvest-count').textContent = state.totalHarvested;
   $('phase-number').textContent = phase ? `Objective [${String(state.phase + 1).padStart(2, '0')}/${String(PHASES.length).padStart(2, '0')}]` : 'Mission complete';
   $('phase-name').textContent = phase ? phase.name : 'WELL DONE';
-  let instruction = parked ? 'Pick up the machine, then select the rotary tiller for the next crop.' : 'Select the rotary tiller to begin the next crop.';
+  let instruction = parked ? 'Pick up Tuub, then select the tiller for the next crop.' : 'Select the tiller to begin the next crop.';
   if (phase) {
-    if (switching) instruction = 'The astronaut is exchanging attachments.';
+    if (switching) instruction = "Changing Tuub's head.";
     else if (phase.action === 'water') {
       if (irrigationRemaining > 0) instruction = `Sprinklers running · ${Math.ceil(irrigationRemaining)} seconds remaining.`;
-      else if (!parked) instruction = `Park the machine (${promptText(currentControllerType, 'park')}), then walk to the blue marker at the white cabinet.`;
-      else if (!nearWaterSwitch(astronaut.position)) instruction = 'Walk to the blue marker at the white irrigation cabinet.';
-      else if (!canStartIrrigation(state)) instruction = 'Wait for every plot to reach the irrigation checkpoint.';
-      else instruction = `Press ${promptText(currentControllerType, 'work')} or Work at the cabinet switch to start the sprinklers.`;
+      else if (!parked) instruction = `Park Tuub (${promptText(currentControllerType, 'park')}), then go to the white cabinet.`;
+      else if (!nearWaterSwitch(astronaut.position)) instruction = 'Go to the marked white cabinet.';
+      else if (!canStartIrrigation(state)) instruction = 'Wait until every plot is ready for water.';
+      else instruction = `Press ${promptText(currentControllerType, 'work')} or Work at the cabinet switch.`;
     }
-    else if (parked) instruction = `Return to the machine handle and press ${promptText(currentControllerType, 'park')} or Pick up tool.`;
+    else if (parked) instruction = `Return to Tuub's handle and press ${promptText(currentControllerType, 'park')} or Pick up tool.`;
     else if (phase.tool && phase.tool !== activeTool) instruction = state.phase === 5
-      ? 'Select tool 02 · Hilling plow again to mound soil over the shoots.'
-      : `Select tool ${toolLabels[phase.tool]} for this objective.`;
-    else if (state.phase === 5) instruction = `Use the plow again: hold ${promptText(currentControllerType, 'work')} or Work on blue-marked growing plots.`;
-    else if (state.phase === 7) instruction = 'Harvest blue-marked mature crops. Rest at night to accelerate growth.';
-    else instruction = `Move to a marked plot and work to ${phase.action}.`;
+      ? 'Select 02 · Plow to hill the shoots.'
+      : `Select ${toolLabels[phase.tool]} for this objective.`;
+    else if (state.phase === 5) instruction = `Hold ${promptText(currentControllerType, 'work')} or Work to hill marked plots.`;
+    else if (state.phase === 7) instruction = 'Harvest marked mature crops. Rest at night to speed growth.';
+    else instruction = `Work a marked plot to ${phase.action}.`;
   }
   $('instruction').textContent = instruction;
   const hours = Math.floor(state.minutes / 60), minutes = Math.floor(state.minutes % 60);
@@ -1349,7 +1349,7 @@ function updateInteractionPrompt() {
   if (nearWaterSwitch(astronautWorld) && (phase?.action === 'water' || irrigationRemaining > 0)) {
     interactionPosition.set(WATER_SWITCH.x, 1.8, WATER_SWITCH.z);
     if (irrigationRemaining > 0) { action = `SPRINKLERS RUNNING · ${Math.ceil(irrigationRemaining)}S`; }
-    else if (!parked) { key = 'F'; action = 'PARK MACHINE'; alternative = 'PARK TOOL'; }
+    else if (!parked) { key = 'F'; action = 'PARK TUUB'; alternative = 'PARK TOOL'; }
     else if (!canStartIrrigation(state)) { action = 'WAIT FOR CROPS TO GROW'; }
     else { key = 'SPACE'; action = 'START SPRINKLERS'; alternative = 'WORK'; }
   } else if (nearRestDoor(parked ? astronaut.position : rig.position)) {
@@ -1360,7 +1360,7 @@ function updateInteractionPrompt() {
     rig.localToWorld(interactionPosition.set(0, 0, 1.05));
     if (Math.hypot(astronaut.position.x - interactionPosition.x, astronaut.position.z - interactionPosition.z) <= MACHINE_PICKUP_REACH) {
       interactionPosition.y += 1.7;
-      key = 'F'; action = 'PICK UP MACHINE'; alternative = 'PICK UP TOOL';
+      key = 'F'; action = 'PICK UP TUUB'; alternative = 'PICK UP TOOL';
     }
   } else if (phase && currentTarget !== null && !snap && canWork(state, state.plots[currentTarget], activeTool)) {
     const target = plots[currentTarget];
@@ -1485,31 +1485,31 @@ $('sound-effects-toggle').addEventListener('click', event => {
 function toggleMachine() {
   if (!started || !$('info').hidden || restCutscene) return;
   if (switching || plantingActive || plantReturn) {
-    message('Finish the current task before parking or picking up the machine.');
+    message('Finish your current task before moving Tuub.');
     return;
   }
   if (!parked && Math.hypot(rig.position.x, rig.position.z) > MOVEMENT_RADIUS) {
-    message('Move the machine back inside the field before parking it.');
+    message('Move Tuub inside the field before parking.');
     return;
   }
   if (parked) {
     const handle = rig.localToWorld(new THREE.Vector3(0, 0, 1.05));
     if (Math.hypot(astronaut.position.x - handle.x, astronaut.position.z - handle.z) > MACHINE_PICKUP_REACH) {
-      message('Return to the machine handle to pick it up.');
+      message("Return to Tuub's handle to pick it up.");
       return;
     }
     clearInputs();
     rig.attach(astronaut);
     astronaut.position.set(0, 0, 1.05); astronaut.rotation.set(0, 0, 0);
     parked = false;
-    message('Machine picked up.');
+    message('Tuub picked up.');
   } else {
     clearInputs();
     work = 0; workTarget = null; workPhase = null; workRoute = null; snap = null;
     attachmentPivot.rotation.x = 0;
     detachUpright(scene, astronaut);
     parked = true;
-    message(`Machine parked. Press ${promptText(currentControllerType, 'park')} or the machine button near its handle to pick it up.`);
+    message(`Tuub parked. Press ${promptText(currentControllerType, 'park')} or Pick up tool near its handle.`);
   }
   updateToolUI();
   haptics.trigger('attach', performance.now());
@@ -1518,8 +1518,8 @@ function toggleMachine() {
 
 function startIrrigation() {
   if (irrigationRemaining > 0) { message('The sprinklers are already running.'); return; }
-  if (PHASES[state.phase]?.action !== 'water') { message('The sprinklers are only needed during an irrigation objective.'); return; }
-  if (!canStartIrrigation(state)) { message('Wait until every plot is ready for its irrigation check.'); return; }
+  if (PHASES[state.phase]?.action !== 'water') { message('Use the sprinklers during a watering objective.'); return; }
+  if (!canStartIrrigation(state)) { message('Wait until every plot is ready for water.'); return; }
   irrigationRemaining = IRRIGATION_SECONDS;
   haptics.trigger('irrigation', performance.now());
   setScreenWork(false);
@@ -1598,7 +1598,9 @@ document.querySelectorAll('[data-camera]').forEach(button => button.addEventList
   if (action === 'out') cameraDistance = Math.min(20, cameraDistance + 1);
 }));
 if (saved) $('start-button').firstChild.textContent = 'RESUME THE MISSION ';
-$('start-button').addEventListener('click', () => { $('intro').hidden = true; started = true; message(saved ? 'Welcome back. Your progress has been restored.' : 'Welcome to the farm module. Follow your first objective.'); renderer.domElement.focus(); });
+$('start-button').addEventListener('click', () => { $('intro').hidden = true; started = true; message(saved ? 'Welcome back. Your progress has been restored.' : 'Welcome to the greenhouse. Follow your first objective.'); renderer.domElement.focus(); });
+$('continue-harvest').addEventListener('click', () => $('harvest-celebration').close());
+$('harvest-celebration').addEventListener('close', () => { clearInputs(); renderer.domElement.focus(); });
 $('info-button').addEventListener('click', () => { clearInputs(); $('info').hidden = false; $('close-info').focus(); });
 $('close-info').addEventListener('click', () => { stopPreview(); $('info').hidden = true; $('info-button').focus(); });
 let resetOpener = null;
@@ -1695,6 +1697,10 @@ window.addEventListener('wheel', event => {
 }, { passive: false });
 window.addEventListener('keydown', event => {
   if (event.target instanceof HTMLSelectElement) return;
+  if ($('harvest-celebration').open) {
+    if (event.code === 'Escape' && !event.repeat) { event.preventDefault(); $('harvest-celebration').close(); }
+    return;
+  }
   if (event.code === 'Escape') {
     if ($('reset-dialog').open) {
       if (!event.repeat) { event.preventDefault(); $('reset-dialog').close(); }
@@ -1804,15 +1810,16 @@ function frame(now) {
   }
   previousGamepadActive = gamepadActive;
   const wasStarted = started;
-  const menuRoot = $('reset-dialog').open ? $('reset-dialog') : !started ? $('intro') : !$('info').hidden ? $('info') : null;
+  const menuRoot = $('reset-dialog').open ? $('reset-dialog') : $('harvest-celebration').open ? $('harvest-celebration') : !started ? $('intro') : !$('info').hidden ? $('info') : null;
   if (menuRoot) {
     if (connectedGamepad?.id === 'Wii Remote') gamepad.tilt = Number(gamepad.buttons[6]) - Number(gamepad.buttons[7]);
-    const reset = menuRoot === $('reset-dialog'), intro = menuRoot === $('intro');
-    if (!reset && !intro && newlyPressed(gamepad.buttons, previousGamepadButtons, 9)) $('close-info').click();
-    else gamepadMenu.update(menuRoot, reset ? $('reset-cancel') : intro ? $('start-button') : $('close-info'),
-        reset ? null : intro ? document.querySelector('.intro-plan') : document.querySelector('.info-card'),
+    const reset = menuRoot === $('reset-dialog'), celebration = menuRoot === $('harvest-celebration'), intro = menuRoot === $('intro');
+    if (!reset && !intro && !celebration && newlyPressed(gamepad.buttons, previousGamepadButtons, 9)) $('close-info').click();
+    else gamepadMenu.update(menuRoot, reset ? $('reset-cancel') : celebration ? $('continue-harvest') : intro ? $('start-button') : $('close-info'),
+        reset || celebration ? null : intro ? document.querySelector('.intro-plan') : document.querySelector('.info-card'),
         gamepad, previousGamepadButtons, now, dt, () => {
           if (reset) $('reset-dialog').close();
+          else if (celebration) $('harvest-celebration').close();
           else if (!intro) $('close-info').click();
         });
     gamepadWorkReady = false;
@@ -1829,8 +1836,8 @@ function frame(now) {
       if (newlyPressed(gamepad.buttons, previousGamepadButtons, 5)) {
         if (connectedGamepad?.id === 'Wii Remote') {
           const required = requiredToolForPhase(state.phase);
-          if (!required) message('No attachment is needed for this objective.');
-          else if (required === activeTool && !switching && state.phase !== PHASES.length) message('The required attachment is already selected.');
+          if (!required) message('No head is needed for this objective.');
+          else if (required === activeTool && !switching && state.phase !== PHASES.length) message('The required head is already selected.');
           else selectTool(required);
         } else selectTool(toolTypes[(toolTypes.indexOf(activeTool) + 1) % toolTypes.length]);
       }
@@ -1840,7 +1847,7 @@ function frame(now) {
   if (!started || !$('info').hidden || restCutscene || !wasStarted) gamepadWorkReady = false;
   previousGamepadButtons = gamepad.buttons;
   if (restCutscene) { if ($('info').hidden) updateRestCutscene(dt); return; }
-  if (started && $('info').hidden) {
+  if (started && $('info').hidden && !$('harvest-celebration').open) {
     let hapticAction = null;
     const previousAstronautX = astronaut.position.x, previousAstronautZ = astronaut.position.z;
     elapsed += dt; advance(state, dt); updateSwitch(dt);
@@ -1849,7 +1856,7 @@ function frame(now) {
       if (irrigationRemaining === 0) {
         completeIrrigation(state);
         haptics.trigger('complete', now);
-        message('Sprinklers stopped automatically. Irrigation complete.');
+        message('Sprinklers stopped. Watering complete.');
         persistProgress();
       }
     }
@@ -1965,7 +1972,15 @@ function frame(now) {
         persistProgress();
         mounted.sifter.userData.basket.position.y = 0;
         if (state.phase !== workPhase) setScreenWork(false);
-        if (state.phase >= PHASES.length) message('Mission complete! The first harvest is ready.');
+        if (state.phase >= PHASES.length) {
+          message(state.totalHarvested === PLOT_COUNT ? 'First harvest complete. Well done.' : 'Harvest complete. Well done.');
+          if (state.totalHarvested === PLOT_COUNT) {
+            clearInputs();
+            hapticAction = null;
+            $('harvest-celebration').showModal();
+            $('continue-harvest').focus();
+          }
+        }
         else message(state.phase !== PHASES.indexOf(phase) ? `Objective complete. Release Work, then ${PHASES[state.phase].title.toLowerCase()}.` : `Plot ${currentTarget + 1} complete.`);
       }
     } else { stopPlanting(true); work = 0; workTarget = null; snap = null; attachmentPivot.rotation.x = 0; mounted.sifter.userData.basket.position.y = 0; }

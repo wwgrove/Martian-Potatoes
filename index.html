@@ -4,21 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111b1b">
-  <meta name="description" content="Explore an interactive Martian agriculture concept: prepare the soil, plant potatoes, and bring in the harvest.">
+  <meta name="description" content="Grow potatoes on Mars in a farming simulation. Prepare soil, plant by hand, water and harvest with Tuub.">
+  <link rel="canonical" href="https://www.galaxypotato.online/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Martian Potatoes">
-  <meta property="og:title" content="Martian Potatoes">
-  <meta property="og:description" content="Explore an interactive Martian agriculture concept: prepare the soil, plant potatoes, and bring in the harvest.">
-  <meta property="og:url" content="https://www.groveware.world/">
-  <meta property="og:image" content="https://www.groveware.world/assets/social-preview.png">
+  <meta property="og:title" content="Martian Potatoes · Mars Farming Simulation">
+  <meta property="og:description" content="Grow potatoes on Mars in a farming simulation. Prepare soil, plant by hand, water and harvest with Tuub.">
+  <meta property="og:url" content="https://www.galaxypotato.online/">
+  <meta property="og:image" content="https://www.galaxypotato.online/assets/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Martian Potatoes emblem and title on a dark background">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Martian Potatoes">
-  <meta name="twitter:description" content="Explore an interactive Martian agriculture concept: prepare the soil, plant potatoes, and bring in the harvest.">
-  <meta name="twitter:image" content="https://www.groveware.world/assets/social-preview.png">
+  <meta name="twitter:title" content="Martian Potatoes · Mars Farming Simulation">
+  <meta name="twitter:description" content="Grow potatoes on Mars in a farming simulation. Prepare soil, plant by hand, water and harvest with Tuub.">
+  <meta name="twitter:image" content="https://www.galaxypotato.online/assets/social-preview.png">
   <meta name="twitter:image:alt" content="Martian Potatoes emblem and title on a dark background">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Martian Potatoes",
+      "url": "https://www.galaxypotato.online/"
+    }
+  </script>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -29,7 +38,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>Martian Potatoes</title>
+  <title>Martian Potatoes · Mars Farming Simulation</title>
   <link rel="stylesheet" href="./style.css">
   <style>
     .rest-cutscene{position:fixed;inset:0;z-index:4}
@@ -63,11 +72,11 @@
       <div class="divider"></div>
       <div class="objective-label" id="phase-number">Objective [01/08]</div>
       <div id="mobile-clock" class="mobile-clock">SOL 01 · 08:00 · DAYTIME</div>
-      <h2 id="objective">Loosen and mix the soil</h2>
-      <p id="instruction">Move toward a blue-marked plot and hold SPACE to till.</p>
+      <h2 id="objective">Till the plots</h2>
+      <p id="instruction">Hold SPACE to till a marked plot.</p>
       <div id="progress-track" class="progress-track" role="progressbar" aria-label="Current objective progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="objective-progress"></div></div>
       <div class="mission-footer"><span id="objective-count">Plot completion: 0/20</span><span id="phase-name">SOIL PREPARATION</span></div>
-      <div id="harvest-total" class="harvest-total" title="Each harvested plot counts as one potato in this simplified demo."><span>Potatoes harvested:</span><strong id="harvest-count">0</strong></div>
+      <div id="harvest-total" class="harvest-total" title="Each harvested plot counts as one potato in this simulation."><span>Potatoes harvested:</span><strong id="harvest-count">0</strong></div>
       <div id="save-status" class="save-status" role="status">AUTOSAVE ON · THIS DEVICE</div>
     </section>
     <div class="controls panel">
@@ -121,19 +130,19 @@
 
     <div class="bottom">
       <div id="toolbox" class="toolbox panel">
-        <div class="action-dock" role="group" aria-label="Machine actions">
+        <div class="action-dock" role="group" aria-label="Tuub actions">
           <button id="machine-toggle" class="machine-action" aria-pressed="false">PARK TOOL</button>
           <button id="touch-work" class="work-action" aria-label="Hold to work" aria-pressed="false">WORK</button>
         </div>
-        <button id="tools-toggle" class="tools-toggle" aria-expanded="false" aria-controls="tool-menu"><span id="tools-label">TOOLS</span><strong id="current-tool">Rotary tiller</strong><span aria-hidden="true">⌃</span></button>
+        <button id="tools-toggle" class="tools-toggle" aria-expanded="false" aria-controls="tool-menu"><span id="tools-label">TOOLS</span><strong id="current-tool">Tiller</strong><span aria-hidden="true">⌃</span></button>
         <div class="wii-tool-required"><img class="controller-icon" src="assets/controller-prompts/Nintendo%20Wii/wii_button_a.png" alt="A button"><span>SELECT<br>REQUIRED TOOL</span></div>
         <div id="tool-menu" class="tool-menu">
-        <div class="tools-header"><div><span class="eyebrow">Space Shovel 001</span><h2>Choose your attachment</h2></div><span class="scroll-hint"><span class="inline-keys" data-control-prompt="tools"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span> <span data-tool-hint>TO SWITCH</span></span></div>
+        <div class="tools-header"><div><span class="eyebrow">TUUB</span><h2>Choose a head</h2></div><span class="scroll-hint"><span class="inline-keys" data-control-prompt="tools"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span> <span data-tool-hint>TO SWITCH</span></span></div>
         <div class="tools" role="group" aria-label="Attachments">
-          <button class="tool active" data-tool="tiller" data-description="Counter-rotating curved tines loosen compacted regolith into an airy seedbed without pushing the tracked machine forward." aria-describedby="tool-description" aria-pressed="true"><span class="tool-number">01</span><span class="tool-symbol">✣</span><span><b>Rotary tiller</b><small>LOOSEN SOIL</small></span><kbd>1</kbd></button>
-          <button class="tool" data-tool="plow" data-description="Adjustable wings open planting furrows and later hill soil around shoots, protecting tubers from light." aria-describedby="tool-description" aria-pressed="false"><span class="tool-number">02</span><span class="tool-symbol">⌄</span><span><b>Hilling plow</b><small>FURROW &amp; HILL</small></span><kbd>2</kbd></button>
-          <button class="tool" data-tool="auger" data-description="A helical head bores planting holes and can mix growing media or take soil cores with little downward force in low gravity." aria-describedby="tool-description" aria-pressed="false"><span class="tool-number">03</span><span class="tool-symbol">⌁</span><span><b>Mixing auger</b><small>BORE &amp; SAMPLE</small></span><kbd>3</kbd></button>
-          <button class="tool" data-tool="sifter" data-description="A vibrating slotted lifter passes under the crop and sifts away soil, bringing potatoes up without slicing them." aria-describedby="tool-description" aria-pressed="false"><span class="tool-number">04</span><span class="tool-symbol">▥</span><span><b>Vibratory lifter</b><small>GENTLE HARVEST</small></span><kbd>4</kbd></button>
+          <button class="tool active" data-tool="tiller" data-description="Loosen soil for planting." aria-describedby="tool-description" aria-pressed="true"><span class="tool-number">01</span><span class="tool-symbol">✣</span><span><b>Tiller</b><small>LOOSEN SOIL</small></span><kbd>1</kbd></button>
+          <button class="tool" data-tool="plow" data-description="Open furrows and hill soil to block light." aria-describedby="tool-description" aria-pressed="false"><span class="tool-number">02</span><span class="tool-symbol">⌄</span><span><b>Plow</b><small>FURROW &amp; HILL</small></span><kbd>2</kbd></button>
+          <button class="tool" data-tool="auger" data-description="Bore holes with little downward force in low gravity." aria-describedby="tool-description" aria-pressed="false"><span class="tool-number">03</span><span class="tool-symbol">⌁</span><span><b>Auger</b><small>MAKE HOLES</small></span><kbd>3</kbd></button>
+          <button class="tool" data-tool="sifter" data-description="Lift potatoes and sift away soil." aria-describedby="tool-description" aria-pressed="false"><span class="tool-number">04</span><span class="tool-symbol">▥</span><span><b>Lifter</b><small>GENTLE HARVEST</small></span><kbd>4</kbd></button>
         </div>
         <div id="tool-description" class="tool-description" role="tooltip" hidden></div>
         </div>
@@ -193,23 +202,23 @@
         <div class="intro-top"><span>NEXT-GEN <b>HARDWARE</b></span><span>CONCEPT EXPERIENCE</span></div>
         <p class="kicker">WELCOME TO THE FARM MODULE</p>
         <h2 id="intro-title">Grow potatoes on <em>Mars.</em></h2>
-        <p>A tracked machine swaps powered heads to prepare, plant and harvest potatoes in a Martian habitat.</p>
-        <div class="intro-plan-header"><strong>HOW TO PLAY</strong><span>SCROLL TO READ ↓</span></div>
+        <p>Use Tuub and its interchangeable heads to grow potatoes in a Mars greenhouse.</p>
+        <div class="intro-plan-header"><strong>YOUR MISSION</strong><span>SCROLL TO READ ↓</span></div>
         <div class="gamepad-menu-help" data-gamepad-help hidden>D-PAD / LEFT STICK: SELECT · <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span> ACTIVATE · RIGHT STICK / WII + &amp; −: SCROLL</div>
-        <div class="intro-plan" tabindex="0" role="region" aria-label="Game instructions, scroll down to read">
+        <div class="intro-plan" tabindex="0" role="region" aria-label="Simulation instructions, scroll down to read">
           <p class="plan-intro">Move with <span class="inline-keys" data-control-prompt="move"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span data-touch-alternative> or the touch joystick</span>. Orbit with <span class="inline-keys" data-control-prompt="orbit"><kbd>Q</kbd><kbd>E</kbd></span> and zoom with <span class="inline-keys" data-control-prompt="zoom"><kbd>+</kbd><kbd>−</kbd></span>. Hold <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span><span data-touch-alternative> or Work</span> to follow blue markers and work plots; release after each objective. Change tools with <span class="inline-keys" data-control-prompt="tools"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span>.</p>
           <ol class="plan-steps">
-            <li><strong>1. Till · Tool 1</strong><p>Loosen the soil to give the potatoes room to grow.</p></li>
-            <li><strong>2. Furrow · Tool 2</strong><p>Use the plow to open the planting rows.</p></li>
-            <li><strong>3. Drill · Tool 3</strong><p>Use the auger to make holes for the seed potatoes.</p></li>
-            <li><strong>4. Plant by hand</strong><p>Work each plot to take a seed potato from the machine's bin and plant it.</p></li>
-            <li><strong>5. Water</strong><p>Park the machine with <span class="inline-keys" data-control-prompt="park"><kbd>F</kbd></span><span data-touch-alternative> or Park tool</span>. Walk to the white cabinet and press <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span><span data-touch-alternative> or Work</span> at its switch.</p></li>
-            <li><strong>6. Hill · Tool 2 again</strong><p>Pick up the machine and select the plow again. Mound soil over the shoots to protect the potatoes from light.</p></li>
-            <li><strong>7. Water again</strong><p>Park the machine and use the cabinet switch when the growing tubers are ready.</p></li>
-            <li><strong>8. Harvest · Tool 4</strong><p>Pick up the machine and use the lifter to harvest. Select the tiller to start another crop; your total is kept.</p></li>
+            <li><strong>1. Till · tiller</strong><p>Loosen the soil for the potatoes.</p></li>
+            <li><strong>2. Furrow · plow</strong><p>Open the planting rows.</p></li>
+            <li><strong>3. Drill · auger</strong><p>Make holes for the seed potatoes.</p></li>
+            <li><strong>4. Plant by hand</strong><p>Take a seed potato from Tuub and plant it in each plot.</p></li>
+            <li><strong>5. Water</strong><p>Park Tuub. Go to the white cabinet and use its switch.</p></li>
+            <li><strong>6. Hill · plow</strong><p>Pick up Tuub and mound soil over shoots to block light.</p></li>
+            <li><strong>7. Water again</strong><p>Park Tuub and use the cabinet switch when the crop is ready.</p></li>
+            <li><strong>8. Harvest · lifter</strong><p>Use the lifter to harvest. Select the tiller to grow another crop.</p></li>
           </ol>
           <p class="plan-intro">At night, approach the habitat door and press <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span><span data-touch-alternative> or Work</span> to rest and speed up growth.</p>
-          <p class="intro-note">This concept demonstration uses accelerated time and growth; its environment and farming systems are imagined.</p>
+          <p class="intro-note">This simulation speeds up time and growth. Its farming systems are conceptual.</p>
         </div>
         <div class="intro-actions">
           <button id="start-button" class="primary-button">ENTER THE HABITAT <span>↗</span></button>
@@ -243,20 +252,20 @@
       <section class="info-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
         <div class="intro-top"><span>MENU <b> / FIELD NOTES · <span class="inline-keys" data-control-prompt="menu"><kbd>ESC</kbd></span> TO CLOSE</b></span><button id="close-info" class="icon-button" aria-label="Close menu and field notes">×</button></div>
         <div class="gamepad-menu-help" data-gamepad-help hidden>D-PAD / LEFT STICK: SELECT · <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span> ACTIVATE · RIGHT STICK / WII + &amp; −: SCROLL</div>
-        <h2 id="info-title">A farm is a system.</h2>
+        <h2 id="info-title">Your Mars greenhouse.</h2>
         <details id="audio-mixer" class="audio-mixer">
           <summary>TEMPORARY SOUND MIXER</summary>
           <p>Adjust each effect and use Preview to hear it with the music. Values are percentages of the original recording; 100% is its original level. Settings are saved on this device, even after resetting progress.</p>
           <div id="audio-mixer-controls"></div>
           <p id="audio-mixer-status" role="status">Adjustments save on this device.</p>
         </details>
-        <p>This concept imagines a pressurized, climate-controlled greenhouse connected to a habitat. The growing medium is assumed to have already been treated for perchlorates and amended with nutrients; untreated Martian regolith is not ready for planting.</p>
-        <p>Recycled water, root-zone irrigation, supplemental lighting, power, and life support are essential dependencies. These are conceptual assumptions from the supplied research, not a validated Mars farming plan.</p>
-        <p>Grow lights illuminate the rows inside the dome. The accelerated sky approximates an equinox on Mars: Phobos rises in the west and Deimos in the east. Moon positions are illustrative, not predictions for a real date; rest remains available from 19:00 to 06:00.</p>
-        <p>Twenty plots and accelerated work keep this a short experience. The powered heads till, furrow and hill, bore planting holes, and lift the harvest; the sealed caddy protects their couplers from dust. Seed potatoes are stored beneath the caddy and planted by hand.</p>
-        <p>Park the machine and use the switch on the white cabinet to run the sprinklers for five seconds after planting and again during tuber growth. Automatic watering between these two checkpoints represents recurring irrigation, not just two waterings for the season. Growth takes 30 seconds per plot, paused at checkpoints until the work is done; night rest advances it by up to 15 seconds.</p>
-        <p>Progress saves automatically in this browser on this device. It does not sync between devices and may be removed if site data is cleared. The mission panel warns you if saving is unavailable.</p>
-        <p>Optional haptic feedback responds to movement and fieldwork on supported phones and controllers. Availability depends on your browser and device; this setting lasts for this session.</p>
+        <p>The greenhouse runs at lower pressure with its own plant air mix, so the crew can work in light suits. The growing medium is assumed to be treated for perchlorates and supplied with nutrients. Untreated Martian soil is not ready for planting.</p>
+        <p>Recycled water, irrigation, grow lights, power and life support are essential. This is a concept, not a validated Mars farming plan.</p>
+        <p>Grow lights illuminate the rows. The accelerated sky approximates a Mars equinox: Phobos rises in the west and Deimos in the east. Moon positions are illustrative. Rest is available from 19:00 to 06:00.</p>
+        <p>Work 20 plots with Tuub's tiller, plow, auger and lifter. The sealed caddy protects their couplers from dust. Plant seed potatoes from beneath the caddy by hand.</p>
+        <p>Park Tuub and use the white cabinet switch after planting and during tuber growth. Sprinklers run for five seconds; automatic watering between checks represents recurring irrigation. Growth takes 30 seconds per plot and pauses at checkpoints. Night rest advances growth by up to 15 seconds.</p>
+        <p>Progress saves in this browser on this device. It does not sync and may be removed if site data is cleared. The mission panel warns you if saving fails.</p>
+        <p>Optional haptics respond to movement and fieldwork on supported devices. Availability depends on your browser and device. The setting lasts for this session.</p>
         <button type="button" id="haptics-toggle" class="haptics-toggle" aria-pressed="true">HAPTICS: ON</button>
         <button type="button" id="sound-effects-toggle" class="haptics-toggle" aria-pressed="true">SOUND EFFECTS: ON</button>
         <section class="wii-panel" aria-label="Wii Remote">
@@ -277,13 +286,20 @@
           </div>
         </section>
         <button type="button" class="reset-progress">RESET PROGRESS</button>
-        <p>On Earth, potatoes need consistent moisture, especially during tuber development. The <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes" target="_blank" rel="noopener">University of Minnesota Extension</a> recommends roughly an inch of water per week and watering once or twice weekly, more often in sandy soil. A Mars habitat would need moisture sensing and site-specific irrigation; this demo does not model water quantities or prescribe an operating schedule.</p>
-        <p>The astronaut's walking animation is illustrative, not a physical simulation of movement in Mars gravity. The low-profile emergency suit is a visual concept, not a validated pressure suit. The rover, soil and crops are likewise simplified.</p>
+        <p>Potatoes need consistent moisture, especially during tuber growth. The <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes" target="_blank" rel="noopener">University of Minnesota Extension</a> recommends roughly an inch of water per week, once or twice weekly, more often in sandy soil. A Mars habitat needs moisture sensing and its own irrigation plan. This simulation does not model water quantities or prescribe a schedule.</p>
+        <p>Mars gravity is 0.38 g. Things fall slower here. Walking is illustrative, not a physical simulation of Mars gravity. The suit is a visual concept, not a validated pressure suit. Tuub, soil and crops are simplified.</p>
         <p>Controller icons: <a href="https://kenney-assets.itch.io/input-prompts" target="_blank" rel="noopener">Input Prompts by Kenney</a> (CC0).</p>
-        <p>Hold <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span> or Work to approach and service eligible plots; release and press again after an objective completes. Use <span class="inline-keys" data-control-prompt="park"><kbd>F</kbd></span> or Park Tool to leave the machine; return to its handle to pick it up. At the white cabinet switch, press <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span> or Work to start irrigation. At night, use the same control at the habitat door to rest. Change attachments with <span class="inline-keys" data-control-prompt="tools"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span>, orbit with <span class="inline-keys" data-control-prompt="orbit"><kbd>Q</kbd><kbd>E</kbd></span>, and zoom with <span class="inline-keys" data-control-prompt="zoom"><kbd>+</kbd><kbd>−</kbd></span>. On touch devices, drag the joystick to move, swipe the view to orbit, pinch to zoom, tap a plot to target it and hold Work. Open Controls for alternative on-screen buttons. Keyboard users can also use arrows to pan, C to recenter, I and K to tilt, and the mouse wheel or trackpad to zoom. A gamepad D-pad also moves. Hover or focus an attachment for its purpose.</p>
+        <p>Hold <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span> or Work to approach and work a marked plot. Release after each objective. Use <span class="inline-keys" data-control-prompt="park"><kbd>F</kbd></span> or Park Tool to park Tuub; return to its handle to pick it up. Use <span class="inline-keys" data-control-prompt="work"><kbd>SPACE</kbd></span> or Work at the white cabinet to water, or at the habitat door at night to rest. Change heads with <span class="inline-keys" data-control-prompt="tools"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></span>, orbit with <span class="inline-keys" data-control-prompt="orbit"><kbd>Q</kbd><kbd>E</kbd></span>, and zoom with <span class="inline-keys" data-control-prompt="zoom"><kbd>+</kbd><kbd>−</kbd></span>. On touch, drag to move, swipe to orbit, pinch to zoom, and tap a plot to target it. Open Controls for on-screen buttons. Use arrows to pan, C to recenter, I and K to tilt, or a wheel or trackpad to zoom. A gamepad D-pad also moves. Hover or focus a head for details.</p>
         <p><a href="./IDES%204301B%20Assignment%201_%20Martian%20Potatoes.pdf" target="_blank" rel="noopener">READ THE SUPPORTING RESEARCH ↗</a></p>
       </section>
     </div>
+    <dialog id="harvest-celebration" class="reset-dialog" aria-labelledby="harvest-title">
+        <h2 id="harvest-title">HARVEST COMPLETE</h2>
+        <p>Your first harvest is in. Well done.</p>
+        <p>Close this screen and select the tiller to grow another crop.</p>
+        <p><a class="controls-toggle feedback-link" href="https://docs.google.com/forms/d/1t72jLz7MEGAjAJV2G_9SjJ_4VtwZRi_UiCbpi_Y5frM/viewform" target="_blank" rel="noopener noreferrer">Tell us how it went</a></p>
+        <button type="button" id="continue-harvest" class="primary-button">CONTINUE HARVESTING</button>
+    </dialog>
     <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
       <h2 id="reset-title">Reset progress?</h2>
       <p id="reset-description">This permanently deletes this browser's saved mission, including your plots, time and total potatoes harvested. The experience will restart from the beginning.</p>

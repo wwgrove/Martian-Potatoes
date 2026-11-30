@@ -417,6 +417,26 @@ test('a completed harvest starts another cycle without losing time or cumulative
   assert.equal(canWork(state, state.plots[0], 'tiller'), true);
 });
 
+test('successive crop cycles remain harvestable and preserve the cumulative total', () => {
+  const state = createState();
+  for (let cycle = 1; cycle <= 3; cycle++) {
+    for (const tool of ['tiller', 'plow', 'auger', 'auger', 'auger', 'plow', 'plow', 'sifter']) {
+      const phase = state.phase;
+      if (phase >= 5) advance(state, GROW_SECONDS);
+      if (PHASES[phase].action === 'water') completeIrrigation(state);
+      else for (const plot of state.plots) {
+        assert.equal(canWork(state, plot, tool), true);
+        completeWork(state, plot);
+      }
+    }
+    assert.equal(state.phase, PHASES.length);
+    assert.equal(state.totalHarvested, cycle * PLOT_COUNT);
+    startNextCycle(state);
+    assert.equal(state.phase, 0);
+    assert.equal(state.totalHarvested, cycle * PLOT_COUNT);
+  }
+});
+
 test('parked operator and an active sprinkler countdown survive reload', () => {
   const data = new Map();
   const storage = { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
