@@ -7,7 +7,7 @@ import { createSidewaysDpad } from '../src/wii-motion.js';
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function harness(failReport = null) {
-  const reports = [], statuses = [], errors = [];
+  const reports = [], statuses = [], errors = [], batteries = [];
   class Device extends EventTarget {
     opened = false;
     async open() { this.opened = true; }
@@ -39,6 +39,12 @@ function harness(failReport = null) {
       event.data = new DataView(Uint8Array.from([first, second, ...(gyro || [])]).buffer);
       this.dispatchEvent(event);
     }
+    status(bytes) {
+      const event = new Event('inputreport');
+      event.reportId = 0x20;
+      event.data = new DataView(Uint8Array.from(bytes).buffer);
+      this.dispatchEvent(event);
+    }
   }
   const device = new Device();
   class HID extends EventTarget {
@@ -48,9 +54,57 @@ function harness(failReport = null) {
       return [device];
     }
   }
-  const remote = createWiiRemote(new HID(), status => statuses.push(status), error => errors.push(error));
-  return { remote, device, reports, statuses, errors };
+  const remote = createWiiRemote(new HID(), status => statuses.push(status), error => errors.push(error), battery => batteries.push(battery));
+  return { remote, device, reports, statuses, errors, batteries };
 }
+
+test('battery status is requested, decoded and cleared without interrupting motion reports', async () => {
+  const { remote, device, reports, batteries } = harness();
+  await remote.connect();
+  assert.ok(reports.some(([id]) => id === 0x15));
+  device.status([0, 0, 0, 0, 0, 96]);
+  assert.deepEqual(batteries.at(-1), { percent: 50, low: false });
+  assert.deepEqual(reports.filter(([id]) => id === 0x12).at(-1)[1], [5, 0x32]);
+  device.status([0, 0, 1, 0, 0, 255]);
+  assert.deepEqual(batteries.at(-1), { percent: 100, low: true });
+  device.status([0, 0, 0]);
+  assert.deepEqual(batteries.at(-1), { percent: 100, low: true });
+  await remote.disconnect();
+  assert.equal(batteries.at(-1), null);
+});
+
+test('battery request failures are reported without disconnecting the remote', async () => {
+  const { remote, batteries, errors } = harness(0x15);
+  await remote.connect();
+  await wait(0);
+  assert.equal(remote.connected, true);
+  assert.equal(batteries.at(-1), null);
+  assert.match(errors.at(-1).message, /battery status unavailable/i);
+  await remote.disconnect();
+});
+
+test('battery updates are polled, time out visibly, and stop on disconnect', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const { remote, device, reports, batteries, errors } = harness();
+  const connecting = remote.connect();
+  for (let elapsed = 0; elapsed < 400; elapsed += 10) {
+    await new Promise(resolve => setImmediate(resolve));
+    t.mock.timers.tick(10);
+  }
+  await connecting;
+  device.status([0, 0, 0, 0, 0, 192]);
+  assert.equal(batteries.at(-1).percent, 100);
+  t.mock.timers.tick(60000);
+  assert.equal(reports.filter(([id]) => id === 0x15).length, 2);
+  t.mock.timers.tick(5000);
+  assert.equal(batteries.at(-1), null);
+  assert.match(errors.at(-1).message, /battery status timed out/i);
+  device.status([0, 0, 1, 0, 0, 48]);
+  assert.deepEqual(batteries.at(-1), { percent: 25, low: true });
+  await remote.disconnect();
+  t.mock.timers.tick(120000);
+  assert.equal(reports.filter(([id]) => id === 0x15).length, 2);
+});
 
 test('Wii Remote connects with two pulses, tracks tools and maps core buttons', async () => {
   const { remote, device, reports, statuses } = harness();

@@ -9,7 +9,7 @@ import { SILO_RADIUS, SILO_HEIGHT, SILO_FLOOR_HEIGHT, SILO_POTATO_SCALE, SILO_CA
 import { setupMusic } from './music.js';
 import { marsSky } from './sky.js';
 import { createHaptics } from './haptics.js';
-import { createSoundEffects, loadSoundVolumes, saveSoundVolumes } from './sound-effects.js';
+import { createSoundEffects } from './sound-effects.js';
 import { TERRAIN_WIDTH, TERRAIN_SEGMENTS, terrainHeight } from './terrain.js';
 import { createWiiRemote } from './wii-remote.js';
 
@@ -57,71 +57,6 @@ try {
   $('save-status').textContent = 'SAVE UNAVAILABLE · CHECK SITE STORAGE';
   $('save-status').classList.add('save-error');
 }
-let mixerStorage = null, mixerSavingBlocked = false, previewButton = null;
-try {
-  mixerStorage = window.localStorage;
-  const savedVolumes = loadSoundVolumes(mixerStorage);
-  if (savedVolumes) {
-    for (const [name, volume] of Object.entries(savedVolumes)) sounds.setVolume(name, volume);
-  }
-} catch (error) {
-  mixerSavingBlocked = true;
-  console.error('Unable to load sound levels:', error);
-  $('audio-mixer-status').textContent = 'Sound levels could not be loaded or saved. Check browser site storage.';
-  $('audio-mixer-status').classList.add('error-text');
-}
-function stopPreview() {
-  sounds.setLoop('preview', null);
-  if (previewButton) {
-    previewButton.setAttribute('aria-pressed', 'false');
-    previewButton.textContent = 'PREVIEW';
-    previewButton = null;
-  }
-}
-const soundLabels = {
-  tiller: 'Tiller', drill: 'Auger', attach: 'Tool attachment',
-  pickup: 'Potato pickup', plow: 'Plow', harvest: 'Lifter', water: 'Irrigation'
-};
-for (const [name, volume] of Object.entries(sounds.getVolumes())) {
-  const row = document.createElement('div'), label = document.createElement('label');
-  const output = document.createElement('output'), slider = document.createElement('input');
-  const preview = document.createElement('button');
-  row.className = 'audio-mixer-row';
-  slider.type = 'range'; slider.min = '0'; slider.max = '200'; slider.step = '1';
-  slider.id = `sound-volume-${name}`; slider.value = String(Math.round(volume * 100));
-  label.htmlFor = slider.id; label.textContent = soundLabels[name];
-  output.setAttribute('for', slider.id); output.textContent = `${slider.value}%`;
-  preview.type = 'button'; preview.textContent = 'PREVIEW';
-  preview.setAttribute('aria-label', `Preview ${soundLabels[name]}`);
-  preview.setAttribute('aria-pressed', 'false');
-  slider.addEventListener('input', () => {
-    sounds.setVolume(name, slider.valueAsNumber / 100);
-    output.textContent = `${slider.value}%`;
-    if (mixerSavingBlocked) return;
-    try {
-      saveSoundVolumes(mixerStorage, sounds.getVolumes());
-      $('audio-mixer-status').textContent = 'Sound levels saved on this device.';
-      $('audio-mixer-status').classList.remove('error-text');
-    } catch (error) {
-      console.error('Unable to save sound levels:', error);
-      $('audio-mixer-status').textContent = 'Sound levels could not be saved. Check browser site storage.';
-      $('audio-mixer-status').classList.add('error-text');
-    }
-  });
-  preview.addEventListener('click', () => {
-    const wasPlaying = previewButton === preview;
-    stopPreview();
-    if (!wasPlaying) {
-      previewButton = preview;
-      preview.setAttribute('aria-pressed', 'true');
-      preview.textContent = 'STOP';
-      sounds.setLoop('preview', name);
-    }
-  });
-  row.append(label, output, slider, preview);
-  $('audio-mixer-controls').append(row);
-}
-$('audio-mixer').addEventListener('toggle', () => { if (!$('audio-mixer').open) stopPreview(); });
 const state = saved ? saved.state : createState();
 const gait = createGait();
 const scene = new THREE.Scene();
@@ -869,6 +804,7 @@ const wii = createWiiRemote(navigator.hid, status => {
   previousWiiConnected = wii.connected;
   document.body.dataset.wiiConnected = String(wii.connected);
   document.querySelectorAll('.wii-status').forEach(element => { element.textContent = status; });
+  document.querySelectorAll('.wii-battery').forEach(element => { element.hidden = !wii.connected; });
   document.querySelectorAll('.wii-calibrate').forEach(button => { button.disabled = !wii.connected || !wii.hasMotion || wiiCalibrating; });
   document.querySelectorAll('.wii-connect').forEach(button => {
     button.textContent = wii.connected ? 'DISCONNECT WII REMOTE' : 'CONNECT WII REMOTE';
@@ -876,6 +812,11 @@ const wii = createWiiRemote(navigator.hid, status => {
 }, error => {
   console.error('Wii Remote:', error);
   document.querySelectorAll('.wii-status').forEach(element => { element.textContent = `Wii Remote: ${error.message}`; });
+}, battery => {
+  document.querySelectorAll('.wii-battery').forEach(element => {
+    element.textContent = battery ? `Battery: approximately ${battery.percent}%${battery.low ? ' · LOW' : ''}` : 'Battery: status unavailable.';
+    element.dataset.low = String(Boolean(battery?.low));
+  });
 });
 function renderWiiCalibration(state, detail = '') {
   const labels = { checking: 'CHECKING MOTION', ready: 'MOTION READY', error: 'CHECK INTERRUPTED' };
@@ -1446,7 +1387,6 @@ function clearInputs() {
   haptics.stop();
   wii.stopRumble();
   if (wii.clearMotion()) { cameraAngle = DEFAULT_CAMERA_ANGLE; cameraPitch = DEFAULT_CAMERA_PITCH; }
-  stopPreview();
   sounds.stopAll();
   keys.clear(); dragging = false; touchCamera.clear(); touchWorkPointer = null; resetJoystick();
   $('touch-work').classList.remove('pressed');
@@ -1474,10 +1414,8 @@ $('haptics-toggle').addEventListener('click', event => {
 });
 $('sound-effects-toggle').addEventListener('click', event => {
   const enabled = event.currentTarget.getAttribute('aria-pressed') !== 'true';
-  if (!enabled) stopPreview();
   soundEffectsEnabled = enabled;
   sounds.setEnabled(enabled);
-  $('audio-mixer-controls').querySelectorAll('button').forEach(button => { button.disabled = !enabled; });
   event.currentTarget.setAttribute('aria-pressed', String(enabled));
   event.currentTarget.textContent = `SOUND EFFECTS: ${enabled ? 'ON' : 'OFF'}`;
   if (enabled) unlockSoundEffects();
@@ -1602,7 +1540,7 @@ $('start-button').addEventListener('click', () => { $('intro').hidden = true; st
 $('continue-harvest').addEventListener('click', () => $('harvest-celebration').close());
 $('harvest-celebration').addEventListener('close', () => { clearInputs(); renderer.domElement.focus(); });
 $('info-button').addEventListener('click', () => { clearInputs(); $('info').hidden = false; $('close-info').focus(); });
-$('close-info').addEventListener('click', () => { stopPreview(); $('info').hidden = true; $('info-button').focus(); });
+$('close-info').addEventListener('click', () => { $('info').hidden = true; $('info-button').focus(); });
 let resetOpener = null;
 document.querySelectorAll('.reset-progress').forEach(button => button.addEventListener('click', () => {
   clearInputs();

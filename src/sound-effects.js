@@ -8,32 +8,8 @@ const effects = {
   water: { file: 'Watering-Noise.mp3', start: 0.05, end: 4.4, volume: 1.2 }
 };
 
-export const SOUND_VOLUME_KEY = 'martian-potatoes-sound-volumes-v1';
-
-function validateVolumes(volumes) {
-  if (!volumes || typeof volumes !== 'object' || Array.isArray(volumes) ||
-      Object.keys(volumes).length !== Object.keys(effects).length ||
-      Object.keys(effects).some(name => !Number.isFinite(volumes[name]) || volumes[name] < 0 || volumes[name] > 2)) {
-    throw new Error('Saved sound levels are invalid.');
-  }
-}
-
-export function loadSoundVolumes(storage) {
-  const raw = storage.getItem(SOUND_VOLUME_KEY);
-  if (raw === null) return null;
-  const volumes = JSON.parse(raw);
-  validateVolumes(volumes);
-  return volumes;
-}
-
-export function saveSoundVolumes(storage, volumes) {
-  validateVolumes(volumes);
-  storage.setItem(SOUND_VOLUME_KEY, JSON.stringify(volumes));
-}
-
 export function createSoundEffects(createContext, fetchAudio, reportError, now = () => performance.now()) {
   let context = null, enabled = true, contextFailed = false, generation = 0, resumeRequest = 0;
-  const volumes = Object.fromEntries(Object.entries(effects).map(([name, effect]) => [name, effect.volume]));
   const buffers = new Map(), loops = new Map(), playing = new Map();
   function load(name) {
     if (!buffers.has(name)) {
@@ -64,7 +40,7 @@ export function createSoundEffects(createContext, fetchAudio, reportError, now =
   }
   function stopSource(source) {
     if (!source) return;
-    const { gain } = playing.get(source);
+    const gain = playing.get(source);
     playing.delete(source);
     source.onended = null;
     source.stop();
@@ -77,9 +53,9 @@ export function createSoundEffects(createContext, fetchAudio, reportError, now =
     source.loop = loop;
     source.loopStart = effect.start;
     source.loopEnd = effect.end;
-    gain.gain.value = volumes[name];
+    gain.gain.value = effect.volume;
     source.connect(gain); gain.connect(context.destination);
-    playing.set(source, { name, gain });
+    playing.set(source, gain);
     source.onended = () => {
       playing.delete(source);
       source.disconnect(); gain.disconnect();
@@ -104,15 +80,6 @@ export function createSoundEffects(createContext, fetchAudio, reportError, now =
   }
   return {
     unlock,
-    getVolumes() { return { ...volumes }; },
-    setVolume(name, value) {
-      if (!effects[name]) throw new RangeError(`Unknown sound effect: ${name}`);
-      if (!Number.isFinite(value) || value < 0 || value > 2) throw new RangeError('Sound volume must be between 0 and 2.');
-      volumes[name] = value;
-      for (const entry of playing.values()) {
-        if (entry.name === name) entry.gain.gain.value = value;
-      }
-    },
     setEnabled(value) { enabled = value; if (!enabled) stopAll(); },
     setLoop(channel, name) {
       const previous = loops.get(channel);

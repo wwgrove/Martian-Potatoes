@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createSoundEffects, loadSoundVolumes, saveSoundVolumes, SOUND_VOLUME_KEY } from '../src/sound-effects.js';
-import { resetProgress, SAVE_KEY } from '../src/persistence.js';
+import { createSoundEffects } from '../src/sound-effects.js';
 
 function harness(fetchAudio = async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(1) })) {
   const sources = [], gains = [], errors = [];
@@ -61,57 +60,30 @@ test('the tiller uses its own recording without changing the plow sound', async 
   assert.equal(sources[1].loop, true);
 });
 
-test('volume adjustments affect playing and subsequent sounds without affecting other effects', async () => {
+test('sound effects play at the chosen default levels', async () => {
   const { sounds, gains } = harness();
-  sounds.setLoop('tool', 'tiller');
-  sounds.setLoop('water', 'water');
+  for (const name of ['tiller', 'drill', 'attach', 'pickup', 'plow', 'harvest', 'water']) {
+    sounds.play(name);
+  }
   await settle();
-  const waterVolume = gains[1].gain.value;
-  sounds.setVolume('tiller', 0.12);
-  assert.equal(gains[0].gain.value, 0.12);
-  assert.equal(gains[1].gain.value, waterVolume);
-  sounds.setLoop('tool', null);
-  sounds.setLoop('tool', 'tiller');
-  await settle();
-  assert.equal(gains[2].gain.value, 0.12);
-  assert.throws(() => sounds.setVolume('tiller', 2.01), RangeError);
-  assert.throws(() => sounds.setVolume('invalid', 1), RangeError);
+  assert.deepEqual(gains.map(gain => gain.gain.value), [0.6, 0.7, 0.45, 0.5, 0.23, 0.65, 1.2]);
 });
 
-test('sound levels survive a mission reset and invalid saved levels are reported', () => {
-  const data = new Map(), storage = {
-    getItem: key => data.has(key) ? data.get(key) : null,
-    setItem: (key, value) => data.set(key, value),
-    removeItem: key => data.delete(key)
-  };
-  const volumes = harness().sounds.getVolumes();
-  volumes.tiller = 0.18;
-  saveSoundVolumes(storage, volumes);
-  storage.setItem(SAVE_KEY, 'mission');
-  resetProgress(storage);
-  assert.deepEqual(loadSoundVolumes(storage), volumes);
-  storage.setItem(SOUND_VOLUME_KEY, '{"tiller":3}');
-  assert.throws(() => loadSoundVolumes(storage), /invalid/);
-  assert.throws(() => saveSoundVolumes(storage, { ...volumes, plow: -1 }), /invalid/);
-  assert.throws(() => loadSoundVolumes({ getItem() { throw new Error('storage unavailable'); } }), /storage unavailable/);
-  assert.throws(() => saveSoundVolumes({ setItem() { throw new Error('storage unavailable'); } }, volumes), /storage unavailable/);
-});
-
-test('a preview requested while audio resumes starts once and does not outlive cancellation', async () => {
+test('a loop requested while audio resumes starts once and does not outlive cancellation', async () => {
   const { sounds, sources, context } = harness();
   let resume;
   context.state = 'suspended';
   context.resume = () => new Promise(resolve => { resume = () => { context.state = 'running'; resolve(); }; });
-  sounds.setLoop('preview', 'tiller');
+  sounds.setLoop('tool', 'tiller');
   resume();
   await settle();
   assert.equal(sources.length, 1);
-  sounds.setLoop('preview', null);
+  sounds.setLoop('tool', null);
   assert.equal(sources[0].stopped, true);
 
   context.state = 'suspended';
-  sounds.setLoop('preview', 'plow');
-  sounds.setLoop('preview', null);
+  sounds.setLoop('tool', 'plow');
+  sounds.setLoop('tool', null);
   resume();
   await settle();
   assert.equal(sources.length, 1);

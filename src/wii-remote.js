@@ -2,13 +2,15 @@ import { createSidewaysDpad, createWiiMotion, parseMotionCalibration, readMotion
 
 const VENDOR = 0x057e, PRODUCT = 0x0330;
 const LEDS = { tiller: 0x10, plow: 0x20, auger: 0x40, sifter: 0x80 };
+const BATTERY_INTERVAL = 60000, BATTERY_TIMEOUT = 5000;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-export function createWiiRemote(hid, onStatus, onError) {
+export function createWiiRemote(hid, onStatus, onError, onBattery = () => {}) {
   let device = null, buttons = Array(16).fill(false), motion = null, cancelCalibration = null;
   const dpad = createSidewaysDpad();
   let rumble = false, led = LEDS.tiller, rumbleTimer = null, pulseGeneration = 0;
-  let connection = 0, hapticsEnabled = true;
+  let connection = 0, hapticsEnabled = true, reportingReady = false;
+  let batteryInterval = null, batteryTimeout = null;
 
   function report(error) { onError(error); }
   async function send(id, bytes) {
@@ -19,6 +21,22 @@ export function createWiiRemote(hid, onStatus, onError) {
   }
   function sendFeedback() {
     send(0x11, [led]).catch(report);
+  }
+  function requestBattery() {
+    const current = connection;
+    if (batteryTimeout !== null) clearTimeout(batteryTimeout);
+    batteryTimeout = setTimeout(() => {
+      batteryTimeout = null;
+      onBattery(null);
+      report(new Error('Wii Remote battery status timed out.'));
+    }, BATTERY_TIMEOUT);
+    send(0x15, [0]).catch(error => {
+      if (current !== connection) return;
+      clearTimeout(batteryTimeout);
+      batteryTimeout = null;
+      onBattery(null);
+      report(new Error(`Wii Remote battery status unavailable: ${error.message}`));
+    });
   }
   function cancelRumble() {
     pulseGeneration++;
@@ -93,6 +111,17 @@ export function createWiiRemote(hid, onStatus, onError) {
   function input(event) {
     if (![0x20, 0x21, 0x22, 0x30, 0x32].includes(event.reportId)) return;
     if (event.data.byteLength < 2) return;
+    if (event.reportId === 0x20) {
+      if (event.data.byteLength >= 6) {
+        if (batteryTimeout !== null) clearTimeout(batteryTimeout);
+        batteryTimeout = null;
+        onBattery({
+          percent: Math.min(100, Math.round(event.data.getUint8(5) * 100 / 192)),
+          low: Boolean(event.data.getUint8(2) & 0x01)
+        });
+      }
+      if (reportingReady) send(0x12, motion ? [0x04, 0x32] : [0, 0x30]).catch(report);
+    }
     const a = event.data.getUint8(0), b = event.data.getUint8(1);
     buttons = Array(16).fill(false);
     buttons[0] = Boolean(b & 0x01);
@@ -110,6 +139,11 @@ export function createWiiRemote(hid, onStatus, onError) {
   }
   function clearDevice() {
     connection++;
+    reportingReady = false;
+    if (batteryInterval !== null) clearInterval(batteryInterval);
+    if (batteryTimeout !== null) clearTimeout(batteryTimeout);
+    batteryInterval = null; batteryTimeout = null;
+    onBattery(null);
     if (cancelCalibration) cancelCalibration(new Error('Wii Remote disconnected during calibration.'));
     cancelRumble();
     if (device) device.removeEventListener('inputreport', input);
@@ -146,6 +180,9 @@ export function createWiiRemote(hid, onStatus, onError) {
           await send(0x12, [0, 0x30]);
         }
         if (current !== connection) return;
+        reportingReady = true;
+        requestBattery();
+        batteryInterval = setInterval(requestBattery, BATTERY_INTERVAL);
         pulse([75, 80, 75]);
         const detail = motionError ? `MotionPlus unavailable: ${motionError.message}` :
           'Calibrate MotionPlus before using B to move the camera.';

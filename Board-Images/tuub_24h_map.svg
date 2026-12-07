@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'DM Sans',Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1920" height="1080" fill="#111B1B"/>
+<text x="90" y="92" font-size="22" font-weight="700" letter-spacing="5" fill="#E8A05F">TUUB · A DAY ON MARS</text>
+<text x="90" y="156" font-size="56" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk','DM Sans',Arial,sans-serif">24 hours in the Hab</text>
+<circle cx="590" cy="575" r="394" fill="none" stroke="#AAB8AD" stroke-opacity=".25" stroke-width="2"/>
+<path d="M946.1,627.6 A360,360 0 0 1 939.2,662.7 L808.2,629.8 A225,225 0 0 0 812.6,607.9Z" fill="#E8A05F"/>
+<path d="M936.2,673.6 A360,360 0 0 1 904.6,750.1 L786.6,684.4 A225,225 0 0 0 806.4,636.6Z" fill="#AAB8AD"/>
+<path d="M898.9,759.9 A360,360 0 0 1 774.9,883.9 L705.5,768.1 A225,225 0 0 0 783.1,690.5Z" fill="#F5922F"/>
+<path d="M765.1,889.6 A360,360 0 0 1 595.7,935.0 L593.5,800.0 A225,225 0 0 0 699.4,771.6Z" fill="#F5922F"/>
+<path d="M584.3,935.0 A360,360 0 0 1 502.3,924.2 L535.2,793.2 A225,225 0 0 0 586.5,800.0Z" fill="#1A2221" stroke="#AAB8AD" stroke-width="2.5"/>
+<path d="M491.4,921.2 A360,360 0 0 1 243.8,673.6 L373.6,636.6 A225,225 0 0 0 528.4,791.4Z" fill="#C8916E"/>
+<path d="M240.8,662.7 A360,360 0 0 1 240.8,487.3 L371.8,520.2 A225,225 0 0 0 371.8,629.8Z" fill="#169BFF"/>
+<path d="M243.8,476.4 A360,360 0 0 1 331.5,324.5 L428.4,418.4 A225,225 0 0 0 373.6,513.4Z" fill="#AAB8AD"/>
+<path d="M339.5,316.5 A360,360 0 0 1 584.3,215.0 L586.5,350.0 A225,225 0 0 0 433.4,413.4Z" fill="#1A2221" stroke="#AAB8AD" stroke-width="2.5"/>
+<path d="M595.7,215.0 A360,360 0 0 1 947.6,616.4 L813.5,600.9 A225,225 0 0 0 593.5,350.0Z" fill="#1A2221" stroke="#AAB8AD" stroke-width="2.5"/>
+<line x1="590.0" y1="205.0" x2="590.0" y2="189.0" stroke="#AAB8AD" stroke-width="3" stroke-opacity=".7"/>
+<line x1="685.8" y1="217.6" x2="687.8" y2="209.9" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="775.0" y1="254.6" x2="779.0" y2="247.6" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="851.6" y1="313.4" x2="857.3" y2="307.7" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="910.4" y1="390.0" x2="917.4" y2="386.0" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="947.4" y1="479.2" x2="955.1" y2="477.2" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="960.0" y1="575.0" x2="976.0" y2="575.0" stroke="#AAB8AD" stroke-width="3" stroke-opacity=".7"/>
+<line x1="947.4" y1="670.8" x2="955.1" y2="672.8" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="910.4" y1="760.0" x2="917.4" y2="764.0" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="851.6" y1="836.6" x2="857.3" y2="842.3" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="775.0" y1="895.4" x2="779.0" y2="902.4" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="685.8" y1="932.4" x2="687.8" y2="940.1" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="590.0" y1="945.0" x2="590.0" y2="961.0" stroke="#AAB8AD" stroke-width="3" stroke-opacity=".7"/>
+<line x1="494.2" y1="932.4" x2="492.2" y2="940.1" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="405.0" y1="895.4" x2="401.0" y2="902.4" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="328.4" y1="836.6" x2="322.7" y2="842.3" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="269.6" y1="760.0" x2="262.6" y2="764.0" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="232.6" y1="670.8" x2="224.9" y2="672.8" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="220.0" y1="575.0" x2="204.0" y2="575.0" stroke="#AAB8AD" stroke-width="3" stroke-opacity=".7"/>
+<line x1="232.6" y1="479.2" x2="224.9" y2="477.2" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="269.6" y1="390.0" x2="262.6" y2="386.0" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="328.4" y1="313.4" x2="322.7" y2="307.7" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="405.0" y1="254.6" x2="401.0" y2="247.6" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<line x1="494.2" y1="217.6" x2="492.2" y2="209.9" stroke="#AAB8AD" stroke-width="1.5" stroke-opacity=".7"/>
+<text x="590.0" y="160.0" font-size="22" font-weight="700" text-anchor="middle" fill="#E8A05F">00:00</text>
+<text x="1012.0" y="582.0" font-size="22" font-weight="700" text-anchor="middle" fill="#E8A05F">06:00</text>
+<text x="590.0" y="1004.0" font-size="22" font-weight="700" text-anchor="middle" fill="#E8A05F">12:00</text>
+<text x="168.0" y="582.0" font-size="22" font-weight="700" text-anchor="middle" fill="#E8A05F">18:00</text>
+<circle cx="876.9" cy="632.1" r="22" fill="#111B1B" fill-opacity=".92" stroke="#E8A05F" stroke-width="3"/>
+<text x="876.9" y="641.1" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">1</text>
+<circle cx="860.2" cy="686.9" r="22" fill="#111B1B" fill-opacity=".92" stroke="#AAB8AD" stroke-width="3"/>
+<text x="860.2" y="695.9" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">2</text>
+<circle cx="796.8" cy="781.8" r="22" fill="#111B1B" fill-opacity=".92" stroke="#F5922F" stroke-width="3"/>
+<text x="796.8" y="790.8" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">3</text>
+<circle cx="665.7" cy="857.5" r="22" fill="#111B1B" fill-opacity=".92" stroke="#F5922F" stroke-width="3"/>
+<text x="665.7" y="866.5" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">4</text>
+<circle cx="551.8" cy="865.0" r="22" fill="#111B1B" fill-opacity=".92" stroke="#AAB8AD" stroke-width="3"/>
+<text x="551.8" y="874.0" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">5</text>
+<circle cx="383.2" cy="781.8" r="22" fill="#111B1B" fill-opacity=".92" stroke="#C8916E" stroke-width="3"/>
+<text x="383.2" y="790.8" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">6</text>
+<circle cx="297.5" cy="575.0" r="22" fill="#111B1B" fill-opacity=".92" stroke="#169BFF" stroke-width="3"/>
+<text x="297.5" y="584.0" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">7</text>
+<circle cx="336.7" cy="428.8" r="22" fill="#111B1B" fill-opacity=".92" stroke="#AAB8AD" stroke-width="3"/>
+<text x="336.7" y="437.8" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">8</text>
+<circle cx="719.4" cy="312.7" r="22" fill="#111B1B" fill-opacity=".92" stroke="#AAB8AD" stroke-width="3"/>
+<text x="719.4" y="321.7" font-size="26" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">9</text>
+<text x="590" y="565" font-size="110" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">24</text>
+<text x="590" y="613" font-size="26" font-weight="700" letter-spacing="6" text-anchor="middle" fill="#E8A05F">HOURS</text>
+<text x="590" y="653" font-size="20" text-anchor="middle" fill="#AAB8AD">one botanist, one Hab</text>
+<circle cx="1000" cy="215" r="22" fill="#E8A05F" stroke="#E8A05F" stroke-width="3"/>
+<text x="1000" y="224" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">1</text>
+<text x="1050" y="225" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">06:30</text>
+<text x="1175" y="225" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Wake and inspect</text>
+<text x="1175" y="257" font-size="20" fill="#AAB8AD">Hab computer, O2 / CO2 check</text>
+<circle cx="1000" cy="307" r="22" fill="#AAB8AD" stroke="#AAB8AD" stroke-width="3"/>
+<text x="1000" y="316" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">2</text>
+<text x="1050" y="317" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">07:00</text>
+<text x="1175" y="317" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Rations and waste</text>
+<text x="1175" y="349" font-size="20" fill="#AAB8AD">Water Reclaimer processes urine</text>
+<circle cx="1000" cy="399" r="22" fill="#F5922F" stroke="#F5922F" stroke-width="3"/>
+<text x="1000" y="408" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">3</text>
+<text x="1050" y="409" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">08:00</text>
+<text x="1175" y="409" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Mix the soil</text>
+<text x="1175" y="441" font-size="20" fill="#AAB8AD">Sand + water + waste, 40 L per m³</text>
+<circle cx="1000" cy="491" r="22" fill="#F5922F" stroke="#F5922F" stroke-width="3"/>
+<text x="1000" y="500" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">4</text>
+<text x="1050" y="501" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">10:00</text>
+<text x="1175" y="501" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Plant the potatoes</text>
+<text x="1175" y="533" font-size="20" fill="#AAB8AD">Hab heated to 25.5 °C</text>
+<circle cx="1000" cy="583" r="22" fill="#1A2221" stroke="#AAB8AD" stroke-width="3"/>
+<text x="1000" y="592" font-size="24" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">5</text>
+<text x="1050" y="593" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">12:00</text>
+<text x="1175" y="593" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Midday rest</text>
+<text x="1175" y="625" font-size="20" fill="#AAB8AD">¾ rations, multivitamins</text>
+<circle cx="1000" cy="675" r="22" fill="#C8916E" stroke="#C8916E" stroke-width="3"/>
+<text x="1000" y="684" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">6</text>
+<text x="1050" y="685" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">13:00</text>
+<text x="1175" y="685" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">EVA: dig Martian dirt</text>
+<text x="1175" y="717" font-size="20" fill="#AAB8AD">Airlock, CO2 filters, crops on auto</text>
+<circle cx="1000" cy="767" r="22" fill="#169BFF" stroke="#169BFF" stroke-width="3"/>
+<text x="1000" y="776" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">7</text>
+<text x="1050" y="777" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">17:00</text>
+<text x="1175" y="777" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Make water</text>
+<text x="1175" y="809" font-size="20" fill="#AAB8AD">Hydrazine burned with O2</text>
+<circle cx="1000" cy="859" r="22" fill="#AAB8AD" stroke="#AAB8AD" stroke-width="3"/>
+<text x="1000" y="868" font-size="24" font-weight="700" text-anchor="middle" fill="#111B1B" font-family="'Space Grotesk',Arial,sans-serif">8</text>
+<text x="1050" y="869" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">19:00</text>
+<text x="1175" y="869" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Dinner and log</text>
+<text x="1175" y="901" font-size="20" fill="#AAB8AD">Reclaimer at max, humidity down</text>
+<circle cx="1000" cy="951" r="22" fill="#1A2221" stroke="#AAB8AD" stroke-width="3"/>
+<text x="1000" y="960" font-size="24" font-weight="700" text-anchor="middle" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">9</text>
+<text x="1050" y="961" font-size="30" font-weight="700" fill="#E8A05F" font-family="'Space Grotesk',Arial,sans-serif">21:00</text>
+<text x="1175" y="961" font-size="30" font-weight="700" fill="#F5F2E7" font-family="'Space Grotesk',Arial,sans-serif">Sleep</text>
+<text x="1175" y="993" font-size="20" fill="#AAB8AD">Solar + H2 fuel cells hold the Hab</text>
+<text x="90" y="1040" font-size="18" fill="#AAB8AD">Orange = soil work · Mars = EVA · Blue = water · Sage = Hab routine · Outline = rest. Source: The Martian (Weir), timeline reconstructed.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplOTRiYzUyMC03ZGM5LTRmY2EtOWRmOS04MTIyMmQ2MDU2YzAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCkrpSOc9NJ/c9Qmk4rj3esAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkNTY4ZjIyZC01M2MxLTRkNTctYWI2OS02ZmY0YzI4MmUxYzZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo1RduU1NPthuB8BAel6lWQgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggq46QNCG909HOHf4pdlL4Pne3SZTKLfbu2hIFWRWklmmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPUnUzVndfQnUJHkCZO9hKsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIML8Bi+0q9qHj8Y+L+u6Fc28Xs30vJxWX4b6TbjisNdHZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTMMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU5NGJjNTIwLTdkYzktNGZjYS05ZGY5LTgxMjIyZDYwNTZjMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjAxY2NjN2IxLTI4NmMtNGY2ZS04ZjM5LWUxNDgxNWM0Y2RiM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCrjpA0Ib3T0c4d/il2Uvg+d7dJlMot9u7aEgVZFaSWaaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggCYreHghgCSV4XaXVqglIpu/Xx1lzaO3drJEh1S7DC3OiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgga0Qp8h8cPJfNDNArcGJrm94dLy7vezkLgWyyuBIKxBx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCLbaOeHhOgqUqWaruTt9ERy2xaQ+sR1Sd0IHB2mwWAEJ+JEibEIOQvlfhz9GqxSf8J+GcaWhPZbQ3BZ28XN2m4=</c2pa:manifest></metadata></svg>
